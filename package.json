@@ -1,0 +1,78 @@
+{
+  "name": "magpie-middleware-prompt-override",
+  "version": "0.10.0",
+  "description": "Magpie 网关系统提示词统一处理",
+  "type": "module",
+  "exports": {
+    ".": "./prompt-override.middleware.js"
+  },
+  "files": [
+    "prompt-override.middleware.js",
+    "page/",
+    "README.md",
+    "tools/",
+    "*.test.mjs",
+    "test.mjs"
+  ],
+  "scripts": {
+    "build": "node tools/build-page.mjs",
+    "test": "node --test middleware.test.mjs middleware2.test.mjs page.test.mjs rules.test.mjs boot.test.mjs test.mjs",
+    "check": "npm run build && npm test"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-middleware",
+    "system-prompt",
+    "llm-gateway"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "middleware": "./prompt-override.middleware.js",
+    "permissions": [
+      "usage:day"
+    ],
+    "page": {
+      "title": "Prompt override",
+      "titles": {
+        "zh": "提示词替换",
+        "zh-TW": "提示詞替換",
+        "ja": "プロンプト置換",
+        "de": "Prompt ersetzen"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg"
+    },
+    "options": {
+      "enabled": false,
+      "system_prompt": "",
+      "mode": "replace",
+      "replace_reminders": true,
+      "preset_id": "",
+      "agents": [],
+      "debug": false,
+      "strip_tags": [
+        "content_policy",
+        "personal_files_safety",
+        "regional_conventions",
+        "working_modes",
+        "agent_loop",
+        "result_presentation",
+        "final_answer_instructions",
+        "tool_usage_policy",
+        "asking_questions",
+        "response_language",
+        "html_validation",
+        "memory_system",
+        "task_management",
+        "instructions_for_visualizer",
+        "visualizer_theme_contract",
+        "visualizer_examples",
+        "user-prompt-submit-hook"
+      ],
+      "strip_tags_by_agent": {}
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
